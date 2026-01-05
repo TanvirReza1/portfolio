@@ -1,15 +1,18 @@
-import type React from "react"
-import type { Metadata } from "next"
-import { Inter, JetBrains_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
-import "./globals.css"
+import type React from "react";
+import type { Metadata } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import "./globals.css";
+import CustomCursor from "../components/CustomCursor";
+import Loader from "../components/Loader";
 
-const inter = Inter({ subsets: ["latin"] })
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"] })
+const inter = Inter({ subsets: ["latin"] });
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Developer Portfolio",
-  description: "Professional developer portfolio showcasing projects and skills",
+  description:
+    "Professional developer portfolio showcasing projects and skills",
   generator: "v0.app",
   icons: {
     icon: [
@@ -28,19 +31,21 @@ export const metadata: Metadata = {
     ],
     apple: "/apple-icon.png",
   },
-}
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
   return (
     <html lang="en">
       <body className={`font-sans antialiased`}>
+        <CustomCursor></CustomCursor>
+        <Loader></Loader>
         {children}
         <Analytics />
       </body>
     </html>
-  )
+  );
 }
